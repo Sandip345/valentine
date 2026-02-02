@@ -29,8 +29,6 @@
       opacity: 0.10;
       letter-spacing: 18px;
       line-height: 90px;
-      filter: blur(0px);
-      transform: translateY(0);
       animation: floatHearts 28s linear infinite;
       pointer-events: none;
       user-select: none;
@@ -75,7 +73,7 @@
         <div class="w-full h-3 bg-rose-100 rounded-full overflow-hidden">
           <div id="bar" class="h-full w-0 bg-gradient-to-r from-rose-500 to-fuchsia-600 transition-all duration-300"></div>
         </div>
-        <div id="meta" class="text-sm sm:text-base text-gray-500">Question 1 / 10</div>
+        <div id="meta" class="text-sm sm:text-base text-gray-500">Question 1 / 12</div>
       </header>
 
       <!-- Quiz -->
@@ -160,10 +158,8 @@
 
   <script>
     /**
-     * ✅ IMPORTANT:
-     * You are using 1-based answerIndex (1..4). Example:
-     * answerIndex: 4 means the 4th option is correct.
-     * The code below converts that into 0-based automatically.
+     * ✅ This version uses 0-based answerIndex (0..3).
+     * Example: answerIndex: 0 means the 1st option is correct.
      */
 
     const questions = [
@@ -234,26 +230,27 @@
         text: "Do I put effort into making you feel loved?",
         choices: ["Nah", "Yes, a lot", "Sometimes", "Don't know"],
         answerIndex: 1,
-        correct: "I appreciate your honesty 😌",
-        wrong: "That’s okay 💕 I’m always trying."
+        correct: "Aww 😌 You notice my effort.",
+        wrong: "That’s okay 💕 I’ll keep trying."
       },
       {
         text: "Final boss 1: Do you like me?",
         choices: ["Obviously", "NO", "Not sure", "Kind of"],
         answerIndex: 0,
-        correct: "Hehehe 😍 Bold answer.",
+        correct: "Hehehe 😍 I knew it.",
         wrong: "Hmm 😏 Interesting choice."
       },
       {
         text: "Final boss 2: Are you sure about me?",
         choices: ["Obviously", "NO", "Not sure", "Kind of"],
         answerIndex: 0,
-        correct: "Hehehe 😍 I like the confidence.",
+        correct: "Awww 😍 Okay you win my heart.",
         wrong: "Okay 😌 Let’s think about it together."
       }
     ];
 
-    const PASS_PERCENT = 80; // percent to unlock
+    // ✅ Pass rule: must get 10 correct out of 12
+    const PASS_NEEDED = 10;
 
     let idx = 0;
     let score = 0;
@@ -289,10 +286,10 @@
         throw new Error(`Question ${qNumber}: choices[] must have at least 2 items.`);
       }
       if (typeof q.answerIndex !== "number") {
-        throw new Error(`Question ${qNumber}: answerIndex must be a number (1..${q.choices.length}).`);
+        throw new Error(`Question ${qNumber}: answerIndex must be a number (0..${q.choices.length - 1}).`);
       }
-      if (q.answerIndex < 1 || q.answerIndex > q.choices.length) {
-        throw new Error(`Question ${qNumber}: answerIndex ${q.answerIndex} is invalid. Must be 1..${q.choices.length}.`);
+      if (q.answerIndex < 0 || q.answerIndex > q.choices.length - 1) {
+        throw new Error(`Question ${qNumber}: answerIndex ${q.answerIndex} is invalid. Must be 0..${q.choices.length - 1}.`);
       }
     }
 
@@ -300,8 +297,7 @@
       const q = questions[idx];
       validateQuestion(q, idx + 1);
 
-      // Convert 1-based answerIndex -> 0-based
-      const correctIndex = q.answerIndex - 1;
+      const correctIndex = q.answerIndex;
 
       qText.textContent = q.text;
       meta.textContent = `Question ${idx + 1} / ${questions.length}`;
@@ -361,14 +357,16 @@
       quiz.classList.add("hidden");
       result.classList.remove("hidden");
 
-      const percent = Math.round((score / questions.length) * 100);
-      scoreTitle.textContent = `You scored ${score}/${questions.length} (${percent}%)`;
+      const total = questions.length;
+      const percent = Math.round((score / total) * 100);
 
-      if (percent >= PASS_PERCENT) {
+      scoreTitle.textContent = `You scored ${score}/${total} (${percent}%)`;
+
+      if (score >= PASS_NEEDED) {
         scoreBody.textContent = "Okay wow… you passed 😌 Unlocking something important…";
         valentine.classList.remove("hidden");
       } else {
-        scoreBody.textContent = "So close 😭 Hit restart and try again (I believe in you).";
+        scoreBody.textContent = `So close 😭 You need ${PASS_NEEDED}/${total}. Hit restart and try again (I believe in you).`;
         valentine.classList.add("hidden");
       }
     }
@@ -405,7 +403,6 @@
     });
 
     noBtn.addEventListener("click", () => {
-      // playful “no” button behavior
       const lines = [
         "Wrong answer 😌 Try again.",
         "Are you sure? 😳",
@@ -417,13 +414,12 @@
       noBtn.textContent = labels[Math.floor(Math.random() * labels.length)];
     });
 
-    // Update subtitle dynamically to match question count + pass requirement
+    // Update subtitle dynamically (12 questions + pass 10/12)
     (function initSubtitle() {
       const total = questions.length;
-      const need = Math.ceil((PASS_PERCENT / 100) * total);
-      passText.textContent = `${need}/${total}`;
-      // Also update the sentence to show total
-      subtitle.innerHTML = `Answer <b>${total}</b> questions. Score <b>${need}/${total}</b> or more to unlock something important 😉`;
+      passText.textContent = `${PASS_NEEDED}/${total}`;
+      subtitle.innerHTML = `Answer <b>${total}</b> questions. Score <b>${PASS_NEEDED}/${total}</b> or more to unlock something important 😉`;
+      meta.textContent = `Question 1 / ${total}`;
     })();
 
     // Start
