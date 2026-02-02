@@ -162,67 +162,92 @@
     // ✅ EDIT THESE QUESTIONS to match your relationship.
     // Each question: text, choices[], answerIndex, (optional) correct/wrong messages.
     const questions = [
-      {
-        text: "Warm-up: What’s my favorite vibe for a date?",
-        choices: ["Cozy + food", "Club night", "Museum only", "Extreme hiking only"],
-        answerIndex: 0,
-        correct: "You know me 😌",
-        wrong: "Still cute. Next one!"
-      },
-      {
-        text: "Pick the best surprise:",
-        choices: ["Handwritten note", "Spreadsheet", "10-hour lecture", "Silent treatment"],
-        answerIndex: 0,
-        correct: "Awww 💌",
-        wrong: "Nooo 😭 (but continue)"
-      },
-      {
-        text: "If I say ‘I’m fine’, I probably want…",
-        choices: ["Food", "A hug", "To rant a bit", "All of the above"],
-        answerIndex: 3,
-        correct: "Emotional intelligence unlocked ✅",
-        wrong: "You’ll learn my ways 😂"
-      },
-      {
-        text: "Which is the best couple activity?",
-        choices: ["Cooking together", "Arguing about GPS", "Ignoring each other", "Tax filing"],
-        answerIndex: 0
-      },
-      {
-        text: "My love language is closest to…",
-        choices: ["Quality time", "Words", "Acts of service", "A mix of these"],
-        answerIndex: 3
-      },
-      {
-        text: "The correct answer is always:",
-        choices: ["You", "You", "You", "All of the above"],
-        answerIndex: 3,
-        correct: "Correct 😌💖",
-        wrong: "How did you miss that? 😂"
-      },
-      {
-        text: "What’s the best way to solve a problem?",
-        choices: ["Talk it out calmly", "Compete to win", "Disappear", "Blame the Wi-Fi"],
-        answerIndex: 0
-      },
-      {
-        text: "If we’re ordering food, I usually say:",
-        choices: ["‘Whatever you want’ (but I do have opinions)", "‘Only salad’", "‘Nothing’", "‘Just water’"],
-        answerIndex: 0
-      },
-      {
-        text: "My ideal Valentine’s mood is:",
-        choices: ["Simple + sweet", "Over-the-top", "No plans", "Work meeting"],
-        answerIndex: 0
-      },
-      {
-        text: "Final boss: Do you like me?",
-        choices: ["Yes", "YES", "Yesss", "Obviously"],
-        answerIndex: 3,
-        correct: "Hehehe 😍",
-        wrong: "Nice try 😂"
-      }
-    ];
+  {
+    text: "Warm-up: When was I born?",
+    choices: ["Asoj 8, 2001", "Asoj 8, 1999", "Asoj 9, 2001", "Asoj 8, 2000"],
+    answerIndex: 0,
+    correct: "Good! You’ve got the basics 😌✅",
+    wrong: "Aww 😅 It’s okay, let’s keep going."
+  },
+  {
+    text: "Where is my hometown?",
+    choices: ["Chapur", "Simara", "Birgunj", "Kathmandu"],
+    answerIndex: 1,
+    correct: "Good! You know where you’ll be coming 😌",
+    wrong: "Hehe wrong 😅 You’ll remember next time."
+  },
+  {
+    text: "Where is my birthplace?",
+    choices: ["Hetauda", "Chapur", "Birgunj", "Khayarmara"],
+    answerIndex: 2,
+    correct: "Correct ✅ You know me well.",
+    wrong: "Oops 😄 It’s okay, this one’s tricky."
+  },
+  {
+    text: "What’s my favorite color?",
+    choices: ["Red", "Green", "Blue", "Purple"],
+    answerIndex: 3,
+    correct: "Yesss 💜 Good choice 😌",
+    wrong: "Wrong 😅 But I forgive you."
+  },
+  {
+    text: "Next-level: When did we first have a two-way conversation?",
+    choices: ["April 1, 2024", "August 1, 2024", "July 1, 2024", "July 31, 2024"],
+    answerIndex: 0,
+    correct: "You got it 😌✨ That moment matters.",
+    wrong: "Hmm 😏 I thought you’d remember this one."
+  },
+  {
+    text: "Which facial feature made me fall for you the very first time?",
+    choices: ["Nose", "Smile line", "Eyes", "Hood-eyes"],
+    answerIndex: 2,
+    correct: "Correct 😌💖 Your eyes had me instantly.",
+    wrong: "Wrong 😂 But honestly… everything about you."
+  },
+  {
+    text: "When was the first time we met in real life?",
+    choices: ["January 1, 2025", "January 2, 2025", "January 3, 2025", "Dec 31, 2024"],
+    answerIndex: 1,
+    correct: "Correct 😌💖 That day is special to me.",
+    wrong: "Aww 😅 Still a very special memory."
+  },
+  {
+    text: "What communication pattern do I prefer the most?",
+    choices: ["Texting", "Video call", "Snaps", "Reels"],
+    answerIndex: 0,
+    correct: "Yep 😌 Video call is my thing.",
+    wrong: "Not quite 😅 But I enjoy talking to you anyway."
+  },
+  {
+    text: "How many times have I written your name in the snow?",
+    choices: ["1", "2", "3", "0"],
+    answerIndex: 3,
+    correct: "Correct 😌❄️ You know my dramatic side.",
+    wrong: "Hehe wrong 😅 But I *did* think about you."
+  },
+  {
+    text: "Do I put effort into making you feel loved?",
+    choices: ["Nah", "Yes, a lot", "Sometimes", "Don't know"],
+    answerIndex: 2,
+    correct: "I appreciate your honesty 😌",
+    wrong: "That’s okay 💕 I’m always trying."
+  },
+  {
+    text: "Final boss 1: Do you like me?",
+    choices: ["Obviously", "NO", "Not sure", "Kind of"],
+    answerIndex: 1,
+    correct: "Hehehe 😍 Bold answer.",
+    wrong: "Hmm 😏 Interesting choice."
+  },
+  {
+    text: "Final boss 2: Are you sure about me?",
+    choices: ["Obviously", "NO", "Not sure", "Kind of"],
+    answerIndex: 1,
+    correct: "Hehehe 😍 I like the confidence.",
+    wrong: "Okay 😌 Let’s think about it together."
+  }
+];
+
 
     const PASS_PERCENT = 80;
 
